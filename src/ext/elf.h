@@ -28,16 +28,16 @@ enum {
 };
 enum {
 	ELF_ABI_NONE,
-	ELF_ABI_SYSV,
-	ELF_ABI_HPUX,
-	ELF_ABI_NETBSD,
-	ELF_ABI_LINUX,
-	ELF_ABI_SOLARIS,
-	ELF_ABI_IRIX,
-	ELF_ABI_FREEBSD,
-	ELF_ABI_TRU64,
-	ELF_ABI_ARM,
-	ELF_ABI_STANDALONE,
+	ELF_ABI_SYSV = 		0x0,
+	ELF_ABI_HPUX = 		0x1,
+	ELF_ABI_NETBSD = 	0x2,
+	ELF_ABI_LINUX = 	0x3,
+	ELF_ABI_HURD = 		0x4,
+	ELF_ABI_SOLARIS = 	0x6,
+	ELF_ABI_IRIX = 		0x8,
+	ELF_ABI_FREEBSD =	0x9,
+	ELF_ABI_TRU64 =		0xA,
+	ELF_ABI_OPENBSD =	0xC,
 	ELF_ABI_OOB
 };
 enum {
@@ -68,8 +68,21 @@ char elf_bitclasses[][8] = {
 char elf_types[][24] = {
 	"Other", "Relocatable", "Static Executable", "Dynamic Object", "Core File" };
 
+/* char elf_abis[][16] = {
+	"Generic", "SYS-V", "HPUX", "NetBSD", "Linux", "Solaris", "Irix", "FreeBSD", "Tru64", "OpenBSD" }; */
 char elf_abis[][16] = {
-	"Generic", "SYS-V", "HPUX", "NetBSD", "Linux", "Solaris", "Irix", "FreeBSD", "Tru64", "ARM", "Standalone" };
+	[ELF_ABI_NONE] = "Generic",
+	[ELF_ABI_SYSV] = "SYS-V",
+	[ELF_ABI_HPUX] = "HPUX",
+	[ELF_ABI_NETBSD] = "NetBSD",
+	[ELF_ABI_LINUX] = "Linux",
+	[ELF_ABI_HURD] = "Hurd",
+	[ELF_ABI_SOLARIS] = "Solaris",
+	[ELF_ABI_IRIX] = "Irix",
+	[ELF_ABI_FREEBSD] = "FreeBSD",
+	[ELF_ABI_TRU64] = "Tru64",
+	[ELF_ABI_OPENBSD] = "OpenBSD",
+};
 
 char elf_machs[0xFF][16] = {
 	[ELF_MACH_NONE] = "None",
